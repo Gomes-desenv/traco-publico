@@ -6,7 +6,7 @@ A arte usa três estilos de grafite vetorial: letras arredondadas na abertura, l
 
 ## Direitos autorais e licença
 
-Este repositório é privado e o projeto é proprietário por enquanto. O código original, a identidade visual, o design e a documentação ficam reservados a **Gomes-desenv**. Não é uma licença de código aberto: copiar, modificar, redistribuir ou explorar comercialmente esses materiais exige autorização prévia e por escrito. A declaração completa está em [`LICENSE`](./LICENSE).
+Este repositório é público para visualização, mas o projeto continua proprietário. A visibilidade pública não transforma o código em código aberto nem concede permissão para copiar, modificar, redistribuir ou explorar comercialmente o código original, a identidade visual, o design ou a documentação. Esses direitos ficam reservados a **Gomes-desenv**; a declaração completa está em [`LICENSE`](./LICENSE).
 
 Essa reserva não substitui nem altera as licenças e os termos de terceiros. Fontes, bibliotecas, músicas, trechos de letras, efeitos sonoros, imagens e dados de origem pública continuam sujeitos às condições de seus respectivos titulares e fontes.
 
@@ -23,9 +23,9 @@ Essa reserva não substitui nem altera as licenças e os termos de terceiros. Fo
 
 ## Implantação para um site único
 
-O código-fonte é mantido em um repositório privado e destinado a uma única implantação do Traço Público. O campo `"private": true` em `package.json` também impede a publicação acidental do pacote no npm. A pasta `dist/` é a saída de produção do site, não deve ser usada como fonte de configuração.
+O código-fonte fica visível no GitHub, mas continua proprietário e é destinado a uma única implantação do Traço Público. O campo `"private": true` em `package.json` impede a publicação acidental do pacote no npm. A pasta `dist/` é a saída de produção do site, não deve ser usada como fonte de configuração.
 
-- `.env`, `.env.*`, `node_modules/`, `dist/` e `.cache/` ficam ignorados pelo Git. Mantenha essa regra mesmo em um repositório privado: ela evita enviar chaves e configurações locais junto com o código. `.env.example` é o modelo sem valores pessoais.
+- `.env`, `.env.*`, `node_modules/`, `dist/` e `.cache/` ficam ignorados pelo Git. Mantenha essa regra especialmente em um repositório público: ela evita enviar chaves e configurações locais junto com o código. `.env.example` é o modelo sem valores pessoais.
 - Para rodar localmente, copie `.env.example` para `.env.local`. `DADOS_GOV_BR_TOKEN` é opcional e serve somente ao comando de manutenção do catálogo; o site não precisa desse token.
 - O Pix do site é configurado em variáveis `VITE_PIX_*`. O Vite incorpora esses valores ao JavaScript compilado, então a chave Pix aparece para quem visita o site — use somente o identificador que deseja divulgar. Não use variáveis `VITE_*` para senhas ou credenciais de acesso.
 - O nome digitado e os desenhos do muro ficam no armazenamento local do navegador, sem envio ao servidor. Os arquivos em `public/dados/` são os dados públicos usados pelo site; o cache de manutenção em `.cache/` não é necessário na implantação.
@@ -72,7 +72,7 @@ Para manter a abertura fluida no celular, a projeção do mapa (D3 Geo) roda no 
 
 ## Publicação no GitHub Pages
 
-O código-fonte fica no repositório privado [Gomes-desenv/traco-publico](https://github.com/Gomes-desenv/traco-publico), mas a página publicada é pública: https://gomes-desenv.github.io/traco-publico/. Um push para `main` executa `.github/workflows/deploy.yml`, compila o site e publica a pasta `dist/`. O build do Pages usa o caminho `/traco-publico/`; a execução local continua usando `/`.
+O código-fonte fica no repositório público [Gomes-desenv/traco-publico](https://github.com/Gomes-desenv/traco-publico) sob direitos reservados, e a página publicada também é pública: https://gomes-desenv.github.io/traco-publico/. Um push para `main` executa `.github/workflows/deploy.yml`, compila o site e publica a pasta `dist/`. O build do Pages usa o caminho `/traco-publico/`; a execução local continua usando `/`.
 
 ## Indicadores e fontes
 
