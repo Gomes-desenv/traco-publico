@@ -53,7 +53,8 @@ export default function CaixaSom() {
   }, [aberta, som.tocando]);
 
   function inclinar(event) {
-    if (event.pointerType !== 'mouse' || reduzido()) return;
+    if (reduzido()) return;
+    if (event.target.closest?.('.teclas, .fader')) return;
     const caixa = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - caixa.left) / caixa.width - 0.5;
     const py = (event.clientY - caixa.top) / caixa.height - 0.5;
@@ -71,7 +72,7 @@ export default function CaixaSom() {
   const rotulo = som.carregando ? 'CARREGANDO…' : `${String(som.faixa + 1).padStart(2, '0')}/${String(faixas.length).padStart(2, '0')} ${faixa.titulo} — ${faixa.autor}`;
   return <section className="caixa-som" aria-label="Caixa de som">
     <button type="button" className="caixa-fechar" onClick={() => definirAberta(false)} aria-label="Minimizar caixa de som"><X size={14}/></button>
-    <div ref={cena} className="caixa-cena" onPointerMove={inclinar} onPointerLeave={endireitar}
+    <div ref={cena} className="caixa-cena" onPointerMove={inclinar} onPointerLeave={endireitar} onPointerUp={endireitar} onPointerCancel={endireitar}
       data-tocando={som.tocando || undefined}>
       <div className="caixa-3d">
         <svg className="caixa-alca" viewBox="0 0 220 64" aria-hidden="true">

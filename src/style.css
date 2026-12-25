@@ -52,7 +52,20 @@ button:disabled { cursor: default; opacity: .4; }
 .data-side .compartilhar-cta { margin-bottom: 10px; }
 .header-method { font: 700 11px var(--mono); letter-spacing: .07em; }
 .header-method svg:last-child { color: var(--acid); }
-.hero { position: relative; isolation: isolate; padding: 24px 0 24px; }
+.hero {
+  position: relative; isolation: isolate; padding: 24px 0;
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-areas: "heading mark" "foot intro";
+  align-items: center; column-gap: clamp(20px, 3vw, 42px); row-gap: 14px;
+}
+.hero-heading { grid-area: heading; min-width: 0; }
+.hero-mark {
+  grid-area: mark; min-width: 0; display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  align-items: center; gap: 8px;
+}
+.hero-mark:not(:has(.assinatura)) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.hero-mark:not(:has(.assinatura)) .hero-art { width: min(100%, 260px); }
 .hero:has(.muro-feito) { z-index: 20; }
 .hero::before, .map-view::after {
   content: ""; pointer-events: none; position: absolute;
@@ -76,7 +89,7 @@ button:disabled { cursor: default; opacity: .4; }
 .tiny-dot { display: inline-block; flex: none; width: 7px; height: 7px; background: var(--ink); transform: rotate(-13deg); }
 .slash, .edition span, .atlas-kicker b, .footer b { color: var(--acid); }
 h1 { width: 100%; margin: 0; }
-.titulo-grafite { position: relative; width: min(733px, 73%); margin-top: 8px; }
+.titulo-grafite { position: relative; width: min(733px, 100%); margin-top: 8px; }
 .letreiro { display: block; width: 100%; overflow: visible; }
 .letreiro path { stroke-linejoin: round; }
 .grafite-top { --edge: #ff78b6; --shadow: #762958; }
@@ -96,11 +109,11 @@ h1 { width: 100%; margin: 0; }
 .grafite-angular .palavra-tinta { stroke: #1b1819; stroke-width: 2.4; stroke-linejoin: bevel; paint-order: stroke fill; }
 .grafite-angular .grafite-acento { fill: none; stroke: var(--spray-light); stroke-width: 2.6; }
 .grafite-corte { fill: var(--spray-shadow); }
-.hero-foot { display: flex; gap: 20px; align-items: center; margin-top: 0; }
+.hero-foot { grid-area: foot; display: flex; gap: 20px; align-items: center; margin-top: 0; }
 .edition { color: var(--muted); }
 .explore { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--acid); }
 .explore:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hero-art { position: absolute; z-index: -1; width: clamp(180px, 24vw, 319px); right: 3%; top: 27px; pointer-events: none; }
+.hero-art { position: relative; z-index: 0; width: 100%; pointer-events: none; }
 .street-art { display: block; width: 100%; color: var(--pink); overflow: visible; transform: rotate(9deg); }
 .street-art path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .street-art circle { fill: currentColor; opacity: .72; }
@@ -109,7 +122,7 @@ h1 { width: 100%; margin: 0; }
 .street-art .sweep { stroke-width: 2.5; }
 .drips { stroke-width: 2.6; }
 @keyframes draw { from { stroke-dashoffset: 1030; opacity: .25; } to { stroke-dashoffset: 0; } }
-.intro { position: absolute; right: 13px; bottom: 56px; width: min(27%, 301px); border-left: 2px solid var(--pink); margin: 0; padding-left: 14px; color: var(--paper); font: 700 22px/1.03 var(--display); text-transform: uppercase; }
+.intro { grid-area: intro; width: auto; border-left: 2px solid var(--pink); margin: 0; padding-left: 14px; color: var(--paper); font: 700 22px/1.03 var(--display); text-transform: uppercase; }
 .intro strong { display: block; margin-top: 5px; font: 400 14px/1.5 system-ui, sans-serif; text-transform: none; color: var(--muted); }
 .atlas { scroll-margin-top: 16px; }
 .atlas-kicker { border-top: 1px solid var(--line); padding: 10px 0; display: flex; justify-content: space-between; gap: 15px; color: var(--muted); }
@@ -559,7 +572,6 @@ dialog[open]::backdrop { animation: fundo-janela .3s both; }
 }
 @media (max-width: 880px) {
   .wrap { width: calc(100% - 42px); }
-  .hero-art { right: 1%; }
   .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .map-view { min-height: 390px; }
 }
@@ -570,7 +582,6 @@ dialog[open]::backdrop { animation: fundo-janela .3s both; }
   .header-method { font-size: 10px; }
   .hero { padding: 30px 0 21px; }
   .titulo-grafite { width: 100%; margin-top: 12px; }
-  .hero-art { width: 28%; right: 1%; top: 24px; opacity: .47; }
   .hero-foot { gap: 12px; margin-top: 4px; }
   .edition, .explore, .atlas-kicker, .atlas-footer, .footer { font-size: 10px; letter-spacing: 0; }
   .layer-button { padding: 5px 6px; gap: 6px; }
@@ -654,35 +665,38 @@ dialog[open]::backdrop { animation: fundo-janela .3s both; }
   .share-link input { min-height: 44px; }
 }
 
-/* Assinatura do visitante ao lado da coroa: grafite angular, pintável pelo mesmo spray. */
-.assinatura { position: absolute; z-index: 1; margin: 0; pointer-events: none; transform: rotate(-4deg); transform-origin: left top;
-  /* Wide screens: the empty wall to the right of the crown, outside the content column. */
-  left: calc(100% + 18px); top: 44px; width: min(300px, calc((100vw - 100%) / 2 - 36px)); }
-.nome-grafite { display: block; width: auto; height: auto; max-width: 100%; max-height: 260px; overflow: visible; }
+/* Assinatura do visitante junto da coroa, dentro da grade responsiva do hero. */
+.assinatura { position: relative; z-index: 1; width: 100%; margin: 0; pointer-events: none; transform: rotate(-3deg); transform-origin: left center; }
+.nome-grafite { display: block; width: 100%; height: auto; max-width: 100%; max-height: 150px; overflow: visible; }
 .nome-grafite path { fill: none; stroke-linecap: square; stroke-linejoin: miter; }
 .nome-grafite .tinta { stroke: #fff; stroke-width: 2.9; }
 .nome-grafite .pixo-contorno { stroke: #141413; stroke-width: 6; opacity: .8; }
 .nome-grafite .pixo-mascara { stroke: #fff; stroke-width: 2.9; }
 .dialog-nome small { float: right; font: 700 10px var(--mono); opacity: .7; }
-/* Compact layouts: keep the visitor's signature and introduction in document flow. */
+/* Keep the title readable while moving the crown and signature together below it. */
 @media (max-width: 1559px) {
-  .hero-art { width: clamp(170px, 15vw, 220px); right: calc(1% + 170px); top: 40px; }
-  .assinatura { position: static; width: min(260px, 62vw); margin: 4px 0 10px 4px; transform: rotate(-3deg); }
-  .nome-grafite { max-height: 150px; }
-  .intro { position: static; width: auto; margin: 16px 0 0; }
+  .nome-grafite { max-height: 140px; }
 }
-/* Smaller screens: keep the crown clear of the title. */
-@media (max-width: 1180px) {
-  .hero-art { width: clamp(150px, 20vw, 220px); right: 3%; top: 27px; }
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "mark" "foot" "intro";
+    row-gap: 16px;
+  }
+  .hero-mark { width: min(100%, 440px); }
+  .hero-art { width: 100%; }
+  .hero-foot { flex-wrap: wrap; }
+  .intro { max-width: 560px; }
 }
 .dialog-nome input { min-width: 0; padding: 6px 8px; border: 2px solid #141413; background: #fff4e8; color: #141413; font: 800 16px var(--display); text-transform: uppercase; letter-spacing: .06em; }
 .dialog-nome form { display: grid; gap: 14px; }
 .dialog-nome label { display: grid; gap: 6px; font: 700 11px var(--mono); }
 .dialog-nome input { border-color: var(--ink); font-size: 24px; }
 .dialog-nome-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-@media (max-width: 760px) {
-  .assinatura { position: static; width: min(240px, 62vw); margin: 10px 0 8px 4px; }
-  .nome-grafite { max-height: 130px; }
+@media (max-width: 680px) {
+  .hero { row-gap: 12px; }
+  .hero-mark { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px; }
+  .nome-grafite { max-height: 110px; }
 }
 
 .voz-rolagem {

@@ -319,12 +319,14 @@ function Hero({ parede }) {
     y.set((event.clientY - box.top - box.height / 2) * 0.11);
   }
   return <section className="hero wrap" onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0); }}>
-    <motion.div className="hero-art" style={reduced ? undefined : { x, y }}><StreetArt /></motion.div>
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+    <motion.div className="hero-heading" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
       <div className="eyebrow"><span className="tiny-dot" /> ATLAS CÍVICO INDEPENDENTE <span className="slash">//</span> BRASIL</div>
       <TituloGrafite parede={parede}/>
     </motion.div>
-    <Assinatura/>
+    <div className="hero-mark">
+      <motion.div className="hero-art" style={reduced ? undefined : { x, y }}><StreetArt /></motion.div>
+      <Assinatura/>
+    </div>
     <div className="hero-foot">
       <span className="edition">EDIÇÃO 01 <span>//</span> DADOS ABERTOS</span>
       <a className="explore" href="#explorar">EXPLORAR O MAPA <ArrowDown size={16}/></a>
