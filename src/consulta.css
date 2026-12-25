@@ -1,0 +1,58 @@
+.consulta { margin-top: 28px; position: relative; z-index: 1; }
+.consulta-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: end; margin: 8px 0 16px; }
+.consulta-cabeca h2 { margin: 0; font: 900 italic clamp(30px, 4.2vw, 52px)/.92 var(--display); text-transform: uppercase; color: var(--paper); text-wrap: balance; }
+.consulta-cabeca p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+.consulta-busca { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #1d1d1a; border: 2px solid var(--ink); box-shadow: 5px 5px 0 #000; }
+.consulta-busca > svg { flex: none; color: var(--ink); }
+.consulta-busca input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: none; color: var(--paper); font: 700 16px var(--mono); }
+.consulta-busca input::placeholder { color: #8d8a80; font-weight: 400; }
+.consulta-busca:focus-within { outline: 2px solid var(--paper); outline-offset: 3px; }
+.consulta-busca span.consulta-lista { padding: 12px; font-size: 14px; }
+.consulta-lista {
+  position: absolute; z-index: 20; left: -2px; right: -2px; top: calc(100% + 2px); margin: 0; padding: 4px 0; list-style: none;
+  background: #1d1d1a; border: 2px solid var(--ink); box-shadow: 5px 5px 0 #000;
+}
+.consulta-lista li { display: flex; align-items: baseline; gap: 8px; padding: 9px 14px; cursor: pointer; font-size: 15px; }
+.consulta-lista li[aria-selected="true"] { background: var(--ink); color: #141413; }
+.consulta-lista li span { font: 700 12px var(--mono); }
+.consulta-lista li small { margin-left: auto; font: 11px var(--mono); opacity: .75; }
+.consulta-status { min-height: 22px; margin: 10px 0 6px; color: var(--muted); font: 12px/1.5 var(--mono); }
+
+.consulta-ficha { padding: 18px; background: #1b1b19; border: 1px solid var(--line); border-left: 6px solid var(--ink); }
+.consulta-ficha-cabeca { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 14px; }
+.consulta-ficha-cabeca h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; font: 800 clamp(26px, 3vw, 36px)/1 var(--display); text-transform: uppercase; }
+.consulta-ficha-cabeca h3 svg { color: var(--ink); }
+.consulta-ficha-cabeca h3 span { color: var(--muted); font-size: .6em; }
+.consulta-ficha-cabeca p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--muted); font: 12px var(--mono); }
+.consulta-camadas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.consulta-camada { --cor: var(--acid); padding: 12px; border: 1px solid var(--line); background: #161614; }
+.consulta-camada.tempo { --cor: var(--pink); }
+.consulta-camada.basico { --cor: var(--cyan); }
+.consulta-camada.futuro { --cor: #ffb360; }
+.consulta-camada.rua { --cor: #5de5ad; }
+.consulta-camada.renda { --cor: #caa1ff; }
+.consulta-camada h4 { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; font: 800 19px/1 var(--display); text-transform: uppercase; }
+.consulta-camada h4 > span { color: var(--cor); font: 700 11px var(--mono); }
+.consulta-camada dl { display: grid; gap: 11px; margin: 0; }
+.consulta-item dt { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font: 11px var(--mono); }
+.consulta-item dt em { font-style: normal; color: #8d8a80; }
+.consulta-item dd { display: grid; grid-template-columns: 1fr auto; gap: 3px; margin: 2px 0 0; }
+.consulta-item dd small { grid-column: 1 / -1; }
+.consulta-share { width: 42px; height: 42px; background: transparent; color: var(--cor); border: 1px solid var(--line); }
+.consulta-share:hover { background: var(--cor); color: #161614; }
+.consulta-item strong { font: 800 22px/1.1 var(--display); color: var(--paper); }
+.consulta-item small { color: var(--muted); font: 10.5px/1.35 var(--mono); }
+.consulta-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; color: var(--muted); font: 10.5px var(--mono); }
+.consulta-fontes { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; color: var(--muted); font: 11px var(--mono); }
+.consulta-fontes a { display: inline-flex; align-items: center; gap: 3px; color: var(--paper); }
+
+@media (max-width: 900px) {
+  .consulta-cabeca, .consulta-camadas { grid-template-columns: 1fr; }
+  .consulta-ficha-cabeca { flex-direction: column; }
+}
+.consulta-catalogo { margin-top: 14px; border: 1px dashed var(--line); padding: 8px 12px; font: 12px/1.5 var(--mono); color: var(--muted); }
+.consulta-catalogo summary { cursor: pointer; color: var(--paper); }
+.consulta-catalogo ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.consulta-catalogo a { display: inline-flex; align-items: center; gap: 3px; color: var(--paper); }
+.consulta-catalogo small { display: block; }

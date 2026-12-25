@@ -1,0 +1,29 @@
+{
+  "name": "mapa-do-que-chega",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dados": "node scripts/dados.mjs",
+    "test": "node --test",
+    "catalogo": "node scripts/catalogo.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "@fontsource/space-mono": "^5.2.8",
+    "d3-geo": "^3.1.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "csv-parse": "^5.6.0",
+    "exceljs": "^4.4.0",
+    "qrcode": "^1.5.4",
+    "vite": "^6.4.0"
+  }
+}
