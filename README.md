@@ -14,6 +14,7 @@ Essa reserva não substitui nem altera as licenças e os termos de terceiros. Fo
 
 - [Implantação e configuração](#implantação-para-um-site-único)
 - [Rodar localmente](#rodar-localmente)
+- [Publicação no GitHub Pages](#publicação-no-github-pages)
 - [Indicadores e fontes](#indicadores-e-fontes)
 - [Atualização das bases](#atualização-das-bases-manutenção-do-projeto)
 - [Som](#som)
@@ -68,6 +69,10 @@ O site fica em http://127.0.0.1:8000/.
 `npm run build` gera o site estático em `dist/`; `npm test` valida as fórmulas, a base publicada, a geometria do mapa, os recortes e a oficina. A busca e o atlas público usam somente os arquivos incluídos no próprio site; quem visita não precisa instalar Node, executar comandos nem consultar uma API do IBGE ou do Tesouro. O componente de busca carrega do mesmo domínio a ficha estática da UF escolhida. Usa React, Vite, Motion, D3 Geo e ícones Lucide. A arte vetorial é desenhada no próprio projeto. O spray manual usa canvas: o fundo aloca telas somente nas áreas pintadas, sem criar um nó SVG para cada gota.
 
 Para manter a abertura fluida no celular, a projeção do mapa (D3 Geo) roda no build, pelo módulo virtual `virtual:mapa-projetado` em `vite.config.js`, e não no navegador. O restante do site é montado em segundo plano enquanto a abertura toca. Depois de alterar `vite.config.js`, reinicie o `npm run dev`. Meça o desempenho no build de produção, com o Lighthouse, pois a nota varia entre execuções.
+
+## Publicação no GitHub Pages
+
+O código-fonte fica no repositório privado [Gomes-desenv/traco-publico](https://github.com/Gomes-desenv/traco-publico), mas a página publicada é pública: https://gomes-desenv.github.io/traco-publico/. Um push para `main` executa `.github/workflows/deploy.yml`, compila o site e publica a pasta `dist/`. O build do Pages usa o caminho `/traco-publico/`; a execução local continua usando `/`.
 
 ## Indicadores e fontes
 

@@ -176,6 +176,7 @@ export default defineConfig(({ mode }) => {
     identificador: env.VITE_PIX_IDENTIFICADOR?.trim() || 'TRACOPUBLICO',
   };
   return {
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/traco-publico/' : '/',
     plugins: [mapaProjetado(), pixQr(pix), apiSiconfi()],
     build: {
       rollupOptions: {
