@@ -72,7 +72,9 @@ Para manter a abertura fluida no celular, a projeção do mapa (D3 Geo) roda no 
 
 ## Publicação no GitHub Pages
 
-O código-fonte fica no repositório público [Gomes-desenv/traco-publico](https://github.com/Gomes-desenv/traco-publico) sob direitos reservados, e a página publicada também é pública: https://gomes-desenv.github.io/traco-publico/. Um push para `main` executa `.github/workflows/deploy.yml`, compila o site e publica a pasta `dist/`. O build do Pages usa o caminho `/traco-publico/`; a execução local continua usando `/`.
+O código-fonte fica no repositório público [Gomes-desenv/traco-publico](https://github.com/Gomes-desenv/traco-publico) sob direitos reservados, e a página publicada também é pública: https://gomes-desenv.github.io/traco-publico/. O Pages serve o conteúdo estático da branch `gh-pages`; ela contém os arquivos compilados, não o código-fonte. Para gerar o site com o caminho correto, rode `npm run build:pages`; a saída fica em `dist/`. Publique o conteúdo dessa pasta na raiz da branch `gh-pages`. A execução local continua usando `/`.
+
+O build publicado não usa `.env.local`; assim, valores Pix locais não são incluídos no site. Só configure `VITE_PIX_*` para uma publicação se a chave e os dados associados puderem ser divulgados: o Vite os incorpora aos arquivos que qualquer visitante pode baixar.
 
 ## Indicadores e fontes
 
